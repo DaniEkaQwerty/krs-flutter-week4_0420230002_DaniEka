@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'krs_screen.dart';
+import 'package:krs_app/screens/dashboard_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -19,10 +19,10 @@ class ProfileScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => KrsScreen()),
+                    MaterialPageRoute(builder: (_) => DashboardScreen()),
                   );
                 },
-                child: Text("Open KRS"),
+                child: Text("Dashboard"),
               ),
             ],
           ),

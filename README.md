@@ -1,57 +1,21 @@
-# krs_app
-
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-
-# C1 
-1. Why does each Flutter screen usually use Scaffold?
-- Because Scaffold provides the base, basic things at that flutter screen, it contains AppBar and Body, without scaffold, flutter screen cannot show more things.
-2. What happen if Navigator.pop(context) is called in HomeScreen?
-- Basically, because the app is already set to start at HomeScreen, calling Navigator.pop(context) will remove the current page that is being shown. If the current page is not the Homescreen (start), it goes back to the HomeScreen (previous page).
-3. Are these two Material PageRoute implementations equivalent? Why?
-- Nope, they aren't functionally equivalent. The proff that they aren't functionally equivalent is 
-MaterialPageRoute(builder: (_) => DashboardScreen()) and MaterialPageRoute(builder: (_) => KrsScreen()),
-Even tough they are have same function, but the destination are different.To become functionally equivalent, they need to have same purpose and same destination. 
-4. When should a screen use Stateful Widget instead of Stateless Widget?
-- A screen should use a StatefulWidget when its UI can change during runtime due to user interaction or data updates. If the UI never changes, a StatelessWidget is sufficient.
-
+# C1
+1. setState() cannot be used in a StatelessWidget because this class contains only immutable data (data that cannot be changed).
+2. If setState() is removed from the button, the value of the button will not change because the UI will not rebuild.
+3. KrsDetailScreen is better implemented as a StatelessWidget because there is no data that needs to be changed by something inside that class.
+4. Data that should not be stored inside setState() is data that does not need to change or update the UI.
 
 # C2
-Navigator.push(
-    context,
-    MaterialPageRoute(
-        builder: (_) => KrsScreen,
-    ),
-);
-
-The fixed code is
-
-Navigator.push(
-    context,
-    MaterialPageRoute(
-        builder: (_) => KrsScreen(),
-    ),
-);
-
-problem that makes this code error is KrsScreen class that have no Parentheses, so the code doesn't get the destination
+setState(() {
+  selectedCredits = selectedCredits + "3";
+});
+The error appears because "3" is a string. If selectedCredits is an integer, it cannot be added to a string. The value should be written as a number.
 
 # C3
-I choose Column to make all the item goes down, Icon to show person Icon that ussualy at profile page, SizedBox to make a space between one and other item, then elevated button to make it goes to another page. In a real KRS system, this screen should not be static. The profile data should come from a database after the user logs in. The screen should allow users to update their information and show academic data such as study program, semester, and KRS history.
-
-# C4
-Done
+To prevent the credit going bellow zero and cousing the system confusion, this if statement is needed, This condition ensures that the value does not become negative.
+if (selectedCredits > 0) { setState(() { selectedCredits -= 3; }); }
 
 # Reflection
-Hardest part this week maybe goes to Tuesday PSFS, as a leader of a team, I felt little bit overthinking about what I need to do, but ya thank God its going well. Error encountered that I have is dicipline at something that I need to do, like study or have a healty life, to fix them I need to get more hard to myself, set my time, have a schedule and just still doing it. Question that I got is from myself after yesterday reading bible, I got some question after read Matthew 5:20 "For I tell you, unless your righteousness exceeds that of the scribes and Pharisees, you will never enter the kingdom of heaven.", the question is "Do I really have a good live along this time?"
+1. Something that confused me by this week is how to start code in flutter from zero without any help from ai
+2. State changes the UI because when we call setState(), Flutter rebuilds the widget. If we do not use setState(), the value may change, but the UI will not update.
+3. Error that I face maybe how to use github again, the solution of it I got it in internet
+4. Stateless: UI never changes, Stateful: UI can change when state changes
