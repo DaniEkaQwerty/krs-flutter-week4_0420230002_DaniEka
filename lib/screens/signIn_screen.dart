@@ -110,7 +110,7 @@ class SigninScreen extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 10,),
+            SizedBox(height: 10),
             ElevatedButton(
               onPressed: () {
                 String email = emailControl.text;
@@ -146,8 +146,7 @@ class SigninScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(4),
                 ),
                 fixedSize: Size(400, 10),
-              )
-              ,
+              ),
               child: Text("Register"),
             ),
             SizedBox(height: 10),
@@ -159,9 +158,9 @@ class SigninScreen extends StatelessWidget {
                   onPressed: () {
                     // (_) => SigninScreen();
                     Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => LoginScreen()),
-                  );
+                      context,
+                      MaterialPageRoute(builder: (_) => LoginScreen()),
+                    );
                   },
                   child: Text("Login"),
                 ),

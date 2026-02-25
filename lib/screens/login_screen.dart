@@ -88,15 +88,14 @@ class LoginScreen extends StatelessWidget {
                   onPressed: () {
                     // (_) => SigninScreen();
                     Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => SigninScreen()),
-                  );
+                      context,
+                      MaterialPageRoute(builder: (_) => SigninScreen()),
+                    );
                   },
                   child: Text("Register"),
                 ),
               ],
             ),
-
           ],
         ),
       ),

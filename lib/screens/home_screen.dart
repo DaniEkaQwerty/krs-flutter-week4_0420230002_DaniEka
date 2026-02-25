@@ -31,6 +31,7 @@ class HomeScreen extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(builder: (_) => KrsScreen()),
+                          // MaterialPageRoute(builder: (_) => KRSScreen("MY", "Kisah"))
                         );
                       },
                       // style: ElevatedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4))),
